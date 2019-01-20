@@ -1,7 +1,7 @@
-Welcome to the BEAPR wiki!
+# Welcome to the BEAPR wiki!
 Allele Specific Expression (ASE) mapping using the read count field in a VCF file. Can either use the genotypes in the same VCF file to select the heterozygous samples for a variant or use a secondary genotype file with high quality genotype calls.
 
-#Getting started
+# Getting started
 Downloading the software
 You can download the latest version of the software here: Latest version.
 
