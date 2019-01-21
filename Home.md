@@ -1,17 +1,12 @@
 # Welcome to the BEAPR wiki!
 Identifying Allele Specific Binding (ASB) SNVs using the read counts in a eCLIP data. Can either use the genotypes in the given VCF file or call heterozygous SNVs from SMInput samples in eCLIP data.
 
-# Getting started
-Downloading the software
+# Downloading the software
 You can download the latest version of the software [here](https://github.com/gxiaolab/BEAPR).
 
 # Installation 
 
 This software package was developed on Linux and it has been tested with g++ 4.4.5 and R 3.2.3. To install it, perform the following steps:
-
-## Download BEAPR
-
-From Github: git clone https://github.com/ewyang089/SDEAP.git to your directory /usr/local/BEAPR/
 
 ## Compile the source codes (optional)
 The binary file BEAPR in bin/ should be able to run on a x86 Linux OS. If not, you can compile the source code of BEAPR by yourself. 
