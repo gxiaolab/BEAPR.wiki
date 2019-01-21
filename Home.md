@@ -64,7 +64,7 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
     5.5 Specify the filename of the genotype file
      VCFNAME=/home/yyang/data/SNP/ENCODE/HepG2_0118.vcf
 
-    An example of CMD.txt is included in BEAPR/bin .
+    An example of CMD.txt is included in BEAPR/bin.
 
 ## Calling allelic bias by BEAPR 
    
