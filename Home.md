@@ -3,11 +3,14 @@ Identifying Allele Specific Binding (ASB) SNVs using the read counts in a eCLIP 
 
 # Getting started
 Downloading the software
-You can download the latest version of the software here: Latest version.
+You can download the latest version of the software [here](https://github.com/gxiaolab/BEAPR).
 
-Make sure to download eqtl-mapping-pipeline-*.*.*-SNAPSHOT-dist.zip or eqtl-mapping-pipeline-*.*.*-SNAPSHOT-dist.tar.gz
-
-Running an ASE mapping
+# Installation 
+'''
+make install
+'''
+# Calling ASB SNVs from eCLIP data.
+Use the ENCODE  
 You can run an ASE analysis using this command:
 
 java -jar eqtl-mapping-pipeline.jar --mode ase
