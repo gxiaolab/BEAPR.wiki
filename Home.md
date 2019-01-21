@@ -61,6 +61,7 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
      VCFNAME=/home/yyang/data/SNP/ENCODE/HepG2_0118.vcf
 
     5.7 The name of RBP
+
      RBPID=RBFOX2
 
 An example of CMD.txt is included in BEAPR/bin 
