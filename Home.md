@@ -1,5 +1,5 @@
 # Welcome to the BEAPR wiki!
-Allele Specific Expression (ASE) mapping using the read count field in a VCF file. Can either use the genotypes in the same VCF file to select the heterozygous samples for a variant or use a secondary genotype file with high quality genotype calls.
+Identifying Allele Specific Binding (ASB) SNVs using the read counts in a eCLIP data. Can either use the genotypes in the given VCF file or call heterozygous SNVs from SMInput samples in eCLIP data.
 
 # Getting started
 Downloading the software
