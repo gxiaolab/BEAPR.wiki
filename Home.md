@@ -76,6 +76,7 @@ An example of CMD.txt is included in BEAPR/bin
 ## Calling allelic bias by BEAPR 
    
 Now you can start an ASB analysis using this command:
+
 ```
 cd /usr/local/BEAPR/bin/
 ./bias CMD.txt
