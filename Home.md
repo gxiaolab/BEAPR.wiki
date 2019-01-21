@@ -63,14 +63,6 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
 
  CHRMSTR=chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22,chrX,chrY
 
-    5.6 Provide the filename of the .vcf file
-
-     VCFNAME=/home/yyang/data/SNP/ENCODE/HepG2_0118.vcf
-
-    5.7 The name of RBP
-
-     RBPID=RBFOX2
-
 An example of CMD.txt is included in BEAPR/bin 
 
 ## Calling allelic bias by BEAPR 
