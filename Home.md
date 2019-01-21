@@ -39,29 +39,29 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
 
 5. To run BEAPR, you need to provide a text file specifying the values to the following parameters.
 
-### 5.1 The filenames of the .bed and .bam files for the SMInput sample 
-INPUTBEDFILE=/usr/local/BEAPR/data/input.bed
-INPUTBAMFILE=/usr/local/BEAPR/data/input.bam
+    5.1 The filenames of the .bed and .bam files for the SMInput sample 
+     INPUTBEDFILE=/usr/local/BEAPR/data/input.bed
+     INPUTBAMFILE=/usr/local/BEAPR/data/input.bam
 
-### 5.2 The filenames of the .bed and .bam files for the eCLIP replicates (separated by ",")
-REPBEDFILES=/usr/local/BEAPR/data/r1.bed,/usr/local/BEAPR/data/r2.bed
-REPBAMFILES=/usr/local/BEAPR/data/r1.bam,/usr/local/BEAPR/data/r2.bam
+    5.2 The filenames of the .bed and .bam files for the eCLIP replicates (separated by ",")
+     REPBEDFILES=/usr/local/BEAPR/data/r1.bed,/usr/local/BEAPR/data/r2.bed
+     REPBAMFILES=/usr/local/BEAPR/data/r1.bam,/usr/local/BEAPR/data/r2.bam
 
-### 5.3 Specify the replicate ids as r1 and r2 
-REPIDS=r1,r2
+    5.3 Specify the replicate ids as r1 and r2 
+     REPIDS=r1,r2
 
-### 5.4 Provide the output directory and an temporary directory for data processing
-TMPDIR=/usr/local/BEAPR/data/tmp
-OUTDIR=/home/giovas/eCLIP_download/HepG2/RBFOX2_test/out
+    5.4 Provide the output directory and an temporary directory for data processing
+     TMPDIR=/usr/local/BEAPR/data/tmp
+     OUTDIR=/home/giovas/eCLIP_download/HepG2/RBFOX2_test/out
 
-### 5.5 Indicate how many chromosomes to go through.
-CHRMSTR=chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22,chrX,chrY
+    5.5 Indicate how many chromosomes to go through.
+ CHRMSTR=chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22,chrX,chrY
 
-### 5.6 Provide the filename of the .vcf file
-VCFNAME=/home/yyang/data/SNP/ENCODE/HepG2_0118.vcf
+    5.6 Provide the filename of the .vcf file
+     VCFNAME=/home/yyang/data/SNP/ENCODE/HepG2_0118.vcf
 
-### 5.7 The name of RBP
-RBPID=RBFOX2
+    5.7 The name of RBP
+     RBPID=RBFOX2
 
 An example of CMD.txt is included in BEAPR/bin 
 
