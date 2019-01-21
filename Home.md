@@ -22,6 +22,7 @@ Then, an executable file BEAPR should be located in /usr/local/BEAPR/bin/.
 # Calling ASB SNVs from eCLIP data.
 
 ## Preparation for eCLIP data
+To predict the ASB events of a RBP, BEAPR required a list of heterozygous SNVs and a eCLIP data set of the RBP as its input data. The eCLIP data set included multiple eCLIP replicates and one SMInput samples. Each eCLIP replicate or SMInput sample consisted of a BAM file for aligned eCLIP reads and a BED file that defined the genomic regions where the aligned reads were clustered, i.e., peaks. A peak was called a binding region of the RBP if the number of eCLIP reads per million within the peak was significantly higher the number within the identical genomic region in the SMInput sample. Those heterozygous SNPs located outside the binding regions were ignored in the prediction of ASB events of the RBP. If the list of heterozygous SNPs was not available, BIAS was able to predicted heterozygous SNPs from the input eCLIP data.
 
 Here we use the ENCODE K562 SRSF1 eCLIP data set as an example to demonstrate how to prepare eCLIP data for BEAPR.
 1. From the ENCODE consortium [website](https://www.encodeproject.org/), download the .bam files for aligned eCLIP reads in the two replicates and the mock input sample of SRSF1, specify the filenames as r1.bam, r1, and input.bam, respectively, into your data directory /usr/local/BEAPR/data/.
