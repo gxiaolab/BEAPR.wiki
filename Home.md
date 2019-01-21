@@ -46,7 +46,8 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
 ```
 
     5.2 The filenames of the .bed and .bam files for the eCLIP replicates (separated by ",")
-```
+
+````
      REPBEDFILES=/usr/local/BEAPR/data/r1.bed,/usr/local/BEAPR/data/r2.bed
      REPBAMFILES=/usr/local/BEAPR/data/r1.bam,/usr/local/BEAPR/data/r2.bam
 ```
