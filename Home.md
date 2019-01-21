@@ -35,7 +35,7 @@ After the three steps, you should have the following six data files in your data
 ```
 r1.bam r1.bed r2.bam r2.bed input.bam input.bed
 ```
-4. The genotype file in the VCF file format. (e.g., K562.vcf)
+4. BEAPR requires a genotype file in the VCF file format. (e.g., K562.vcf)
 
 ## Preparation for the parameter file CMD.txt to run BEAPR 
 
@@ -61,7 +61,10 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
      TMPDIR=/usr/local/BEAPR/data/tmp
      OUTDIR=/home/giovas/eCLIP_download/HepG2/RBFOX2_test/out
 
-    An example of CMD.txt is included in BEAPR/bin 
+    5.5 Specify the filename of the genotype file
+     VCFNAME=/home/yyang/data/SNP/ENCODE/HepG2_0118.vcf
+
+    An example of CMD.txt is included in BEAPR/bin .
 
 ## Calling allelic bias by BEAPR 
    
