@@ -17,7 +17,8 @@ From Github: git clone https://github.com/ewyang089/SDEAP.git to your directory 
 The binary file BEAPR in bin/ should be able to run on a x86 Linux OS. If not, you can compile the source code of BEAPR by yourself. 
 ```
 cd /usr/local/BEAPR/src/
-make 
+make bias
+make postproc
 make install
 ```
 Then, an executable file BEAPR should be located in /usr/local/BEAPR/bin/. 
@@ -43,85 +44,27 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
 
 5. To  
 
-## Running  
+## Calling allelic bias by BEAPR 
    
-You can run an ASB analysis using this command:
+Now you can start an ASB analysis using this command:
 ```
 cd /usr/local/BEAPR/bin/
-./BEAPR CMD.txt
+./bias CMD.txt
+```
+$bias$ used an empirical Gaussian distribution to model the normalized read counts. If the difference of the two mean values was significantly greater than the expected variance of the normalized read counts, the null hypothesis was rejected. Those SNVs where the null hypothesis was rejected were considered as the candidates of ASB SNVs. If $bias$ is successfully executed, you should have the following files in your data directory /usr/local/BEAPR/data/.
+```
+asb_candidates.txt
 ```
 If you run into problems please have look at this page: Basic introduction to report messages in BEAPR.
 
-Using VCF files
+## Post-proccessing
 
-Before VCF files can be used they need to be compressed using bgzip and indexed with a tabix. This prevents having to read all data into memory yet still allows quick access.
+The set of the candidates was subject to several filters that increased the accuracy of our ASB prediction. In brief, we removed the candidates in genomic regions that were homo-polymeric, consisted of repetitive elements or highly similar to other parts of the genome. All candidates in genes where there was allele-specific gene expression were discarded. BIAS also accounts for the reference mapping bias, which is estimated from the SMInput samples. All candidates whose observed reference allele frequency was similar to the average one estimated from the SMInput samples were also deleted. The remaining candidates were predicted as ASB SNVs.
 
-Installing tabix and bgzip
-wget http://sourceforge.net/projects/samtools/files/tabix/tabix-0.2.6.tar.bz2
-tar -jxvf tabix-0.2.6.tar.bz2
-cd tabix-0.2.6/
-make
-Preparing a VCF file
-bgzip -c example.vcf > example.vcf.gz
-tabix -p vcf example.vcf.gz
-Create VCF files from pileup file
-Pileup files can be created using mpileup, http://samtools.sourceforge.net/mpileup.shtml. Make sure to make note of the recommendation in the mpileup manual to get precise read depth:
+To conduct the post processing in BEAPR, run
+```
+cd /usr/local/BEAPR/bin/
+./postproc /usr/local/BEAPR/data/asb_candidates.txt
 
-Use -BQ0 -d10000000 -f ref.fa if the purpose is to get the precise depth of coverage rather than call SNPs. Under this setting, mpileup will count low-quality bases, process all reads (by default the depth is capped at 8000), and skip the time-demanding BAQ calculation.
-
-To use these pileup files they need to be converted to VCF. This can be done using the command below, help will be provided when running the command.
-
-java -jar eqtl-mapping-pipeline.jar --mode pileupToVcf
-
-ASE mapping options
-###Basic commands
-
-Short	Long	Description
--i	--input	Paths to one or more vcf.gz files or folders with each per chr 1 vcf.gz file. Tabix file must be present
--l	--inputList	One or more text files with on each line a path to a vcf.gz file or a folder with per chr 1 vcf.gz file. Tabix file must be present. Can be combined with --input
--g	--genotypes	The path to the reference genotypes. These genotypes will be used to determine if a sample is hetrozygous
--G	--genotypesType	The input data type. If not defined will attempt to automatically select the first matching dataset on the specified path (see inputeType options below)
--sc	--sampleCoupling	Tab separated file with column 1 sample ID and column 2 sample ID in reference genotype data, no header. If only contains a mapping for a subset of samples the original identifier in the reference is used
--o	--output	Path to output folder
-###Fine tunning ASE
-
-Short	Long	Description
--m	--maxReads	Maximum number of total reads
--p	--minAllelePercentage	Min percentage of read per allele. Default 0. Can be used in combination --minAlleleReads
--r	--minReads	Min number total reads for genotype
--s	--minNumSamples	Min number of samples per ASE effect
-###Other options
-
-Short	Long	Description
--f	--gtf	Optional .gtf file for annotations of ASE effects. Must be grouped by chromosome
--t	--threads	Maximum number of threads to start for parallel reading of multiple VCF files. Defaults to number of cores.
--d	--debug	Activate debug mode. This will result in a more verbose log file
-####--genotypesType options
-
-Base path refers to --genotypes
-
-PED_MAP
-Expects Plink PED file at: ${base path}.ped
-Expects Plink MAP file at: ${base path}.map
-Note: it is strongly recommend to use PLINK_BED due to the large memory usage of the current implementation. When dealing with large datasets it is recommend to first use plink to convert the data binary plink using this command plink --file pedmapData --make-bed --out binaryData
-VCF
-Expects VCF file at: ${base path}.vcf.gz
-Must be compressed using bgzip. (see chapter: Preparing a VCF file)
-Expects tabix file at: ${base path}.vcf.gz.tbi (see chapter: Preparing a VCF file)
-PLINK_BED
-Expects Plink BED file at: ${base path}.bed
-Expects Plink BIM file at: ${base path}.bim
-Expects Plink FAM file at: ${base path}.fam
-Must be in SNP major mode. This is the default of Plink 1.07.
-VCFFOLDER
-Matches all vcf.gz files in the folder specified with the bash path.
-SHAPEIT2
-Expects haps file at: ${base path}.haps
-Expects sample file at: ${base path}.sample
-See also chapter on 'Using SHAPEIT2 Output and Oxford Gen format'
-GEN
-Expects gen file at: ${base path}.gen or without the extentions ${base path}
-Expects sample file at: ${base path}.sample
-See also chapter on 'Using SHAPEIT2 Output and Oxford Gen format'
-TRITYPER
-Expects folder with TriTyper data. Can handle dosage matrix
+```
+Then, the list of ASB SNVs, out.txt, are available in the output directory you specified in the parameter file CMD.txt.
