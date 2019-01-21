@@ -6,9 +6,22 @@ Downloading the software
 You can download the latest version of the software [here](https://github.com/gxiaolab/BEAPR).
 
 # Installation 
-'''
+
+This software package was developed on Linux and it has been tested with g++ 4.4.5, python 2.7.10 and R 3.2.3. To install it, perform the following steps:
+
+## Download BEAPR
+
+From Github: git clone https://github.com/ewyang089/SDEAP.git to your directory /usr/local/BEAPR/
+
+## Compile the source codes (optional)
+```
+cd /usr/local/BEAPR/src/
+make 
 make install
-'''
+```
+
+
+
 # Calling ASB SNVs from eCLIP data.
 Use the ENCODE  
 You can run an ASE analysis using this command:
