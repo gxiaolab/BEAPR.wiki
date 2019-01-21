@@ -7,36 +7,53 @@ You can download the latest version of the software [here](https://github.com/gx
 
 # Installation 
 
-This software package was developed on Linux and it has been tested with g++ 4.4.5, python 2.7.10 and R 3.2.3. To install it, perform the following steps:
+This software package was developed on Linux and it has been tested with g++ 4.4.5 and R 3.2.3. To install it, perform the following steps:
 
 ## Download BEAPR
 
 From Github: git clone https://github.com/ewyang089/SDEAP.git to your directory /usr/local/BEAPR/
 
 ## Compile the source codes (optional)
+The binary file BEAPR in bin/ should be able to run on a x86 Linux OS. If not, you can compile the source code of BEAPR by yourself. 
 ```
 cd /usr/local/BEAPR/src/
 make 
 make install
 ```
-
-
+Then, an executable file BEAPR should be located in /usr/local/BEAPR/bin/. 
 
 # Calling ASB SNVs from eCLIP data.
-Use the ENCODE  
-You can run an ASE analysis using this command:
 
-java -jar eqtl-mapping-pipeline.jar --mode ase
+## Preparation for eCLIP data
 
-and the options described below.
+Here we use the ENCODE K562 SRSF1 eCLIP data set as an example to demonstrate how to prepare eCLIP data for BEAPR.
+1. From the ENCODE consortium [website](https://www.encodeproject.org/), download the .bam files for aligned eCLIP reads in the two replicates and the mock input sample of SRSF1, specify the filenames as r1.bam, r1, and input.bam, respectively, into your data directory /usr/local/BEAPR/data/.
 
-In the case of an out of memory exception you need to allocate more memory to java like this:
+2. From the ENCODE consortium [website](https://www.encodeproject.org/), download the .bed files of eCLIP peaks in the two replicates of SRSF1, specify the filenames as r1.bed and r2.bed. These eCLIP peaks define the genomic regions where BEAPR is going to look for ASB SNVs  
 
-java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode ase
+3. run [CLIPper](https://github.com/YeoLab/clipper/wiki/CLIPper-Home) on input.bam to call peaks in the SMInput file. specify the output .bed files of CLIPper as input.bed. 
 
-If you run into problems please have look at this page: Basic introduction to commandline
+After the three steps, you should have the following six data files in your data directory /usr/local/BEAPR/data/. 
+```
+r1.bam r1.bed r2.bam r2.bed input.bam input.bed
+```
+4. The genotype file in the VCF file format. (e.g., K562.vcf)
+
+## Preparation for the parameter file CMD.txt to run  
+
+5. To  
+
+## Running  
+   
+You can run an ASB analysis using this command:
+```
+cd /usr/local/BEAPR/bin/
+./BEAPR CMD.txt
+```
+If you run into problems please have look at this page: Basic introduction to report messages in BEAPR.
 
 Using VCF files
+
 Before VCF files can be used they need to be compressed using bgzip and indexed with a tabix. This prevents having to read all data into memory yet still allows quick access.
 
 Installing tabix and bgzip
