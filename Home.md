@@ -62,7 +62,7 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
      OUTDIR=/home/giovas/eCLIP_download/HepG2/RBFOX2_test/out
 
     5.5 Specify the filename of the genotype file
-     VCFNAME=/home/yyang/data/SNP/ENCODE/HepG2_0118.vcf
+     VCFNAME=/home/yyang/data/SNP/ENCODE/K562.vcf
 
     An example of CMD.txt is included in BEAPR/bin.
 
