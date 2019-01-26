@@ -19,7 +19,7 @@ cd /usr/local/BEAPR/src/postproc
 make postproc
 make install
 ```
-Then, an executable file BEAPR should be located in /usr/local/BEAPR/bin/. 
+Then, the two executable files, bias and postproc, of BEAPR should be located in /usr/local/BEAPR/bin/. 
 
 # Calling ASB SNVs from eCLIP data.
 
