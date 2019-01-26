@@ -12,8 +12,10 @@ This software package was developed on Linux and it has been tested with g++ 4.4
 ## Compile the source codes (optional)
 The binary file BEAPR in bin/ should be able to run on a x86 Linux OS. If not, you can compile the source code of BEAPR by yourself. 
 ```
-cd /usr/local/BEAPR/src/
+cd /usr/local/BEAPR/src/bias
 make bias
+make install
+cd /usr/local/BEAPR/src/postproc
 make postproc
 make install
 ```
