@@ -10,7 +10,7 @@ You can download the latest version of the software [here](https://github.com/gx
 This software package was developed on Linux and it has been tested with g++ 4.4.5 and R 3.2.3. To install it, perform the following steps:
 
 ## Compile the source codes (optional)
-The binary file BEAPR in bin/ should be able to run on a x86 Linux OS. If not, you can compile the source code of BEAPR by yourself. 
+The binary file BEAPR in bin/ should be able to run on a x86 Linux OS. If not, you can compile the executable files of BEAPR by yourself. 
 ```
 cd /usr/local/BEAPR/src/bias
 make bias
