@@ -68,7 +68,7 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
     5.5 Specify the filename of the genotype file
      VCFNAME=/usr/local/BEAPR/data/K562.vcf
     
-    5.6 Specify the directory of the SNPs annotation
+    5.6 Specify the directory of the SNPs annotation.
      SNPDIR=/usr/local/BEAPR/all_SNV/
 
     An example of CMD.txt is included in BEAPR/bin.
