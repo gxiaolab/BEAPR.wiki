@@ -37,11 +37,13 @@ After the three steps, you should have the following six data files in your data
 ```
 r1.bam r1.bed r2.bam r2.bed input.bam input.bed
 ```
-4. BEAPR requires a genotype file in the VCF file format. (e.g., K562.vcf) [here](https://www.dropbox.com/sh/qtyl7t273t0b9o2/AAD610DPhVLXxsQI7vKrbynja?dl=0)
+4. BEAPR requires a genotype file in the VCF file format. (e.g., K562.vcf) 
+
+5. BEAPR measures the variance of allelic read counts at all SNPs sites (including both homozygous and heterozygous SNPs). Our analysis is based on a SNP annotation from multiple SNP databases [here](https://www.dropbox.com/sh/qtyl7t273t0b9o2/AAD610DPhVLXxsQI7vKrbynja?dl=0). You can download and unzipped the text files in your own directory.   
 
 ## Preparation for the parameter file CMD.txt to run BEAPR 
 
-5. To run BEAPR, you need to provide a text file specifying the values to the following parameters.
+6. To run BEAPR, you need to provide a text file specifying the values to the following parameters.
 
     5.1 The filenames of the .bed and .bam files for the SMInput sample 
      
@@ -64,7 +66,10 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
      OUTDIR=/home/giovas/eCLIP_download/HepG2/RBFOX2_test/out
 
     5.5 Specify the filename of the genotype file
-     VCFNAME=/home/yyang/data/SNP/ENCODE/K562.vcf
+     VCFNAME=/usr/local/BEAPR/data/K562.vcf
+    
+    5.6 Specify the directory of the SNPs annotation
+     SNPDIR=/usr/local/BEAPR/all_SNV/
 
     An example of CMD.txt is included in BEAPR/bin.
 
