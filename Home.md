@@ -29,7 +29,7 @@ To predict the ASB events of a RBP, BEAPR required a list of heterozygous SNVs a
 Here we use the ENCODE K562 SRSF1 eCLIP data set as an example to demonstrate how to prepare eCLIP data for BEAPR.
 1. From the ENCODE consortium [website](https://www.encodeproject.org/), download the .bam files for aligned eCLIP reads in the two replicates and the mock input sample of SRSF1, change the filenames as r1.bam, r1, and input.bam, respectively, into your data directory /usr/local/BEAPR/data/. We use [clipOverlap](https://genome.sph.umich.edu/wiki/BamUtil:_clipOverlap) to remove overlapping regions of read pairs.
 
-2. From the ENCODE consortium [website](https://www.encodeproject.org/), download the .bed files of eCLIP peaks in the two replicates of SRSF1, change the filenames as r1.bed and r2.bed. These eCLIP peaks define the genomic regions where BEAPR is going to look for ASB SNVs  
+2. From the ENCODE consortium [website](https://www.encodeproject.org/), download the .bed files of eCLIP peaks in the two replicates of SRSF1. Normalize the eCLIP peaks by following the ENCODE pipeline described in [here](https://www.encodeproject.org/documents/3b1b2762-269a-4978-902e-0e1f91615782/@@download/attachment/eCLIP_analysisSOP_v2.0.pdf). Change the filenames of normalized peaks in the r1 and r2 replicates as r1.bed and r2.bed, respectively. These eCLIP peaks define the genomic regions where BEAPR is going to look for ASB SNVs  
 
 3. run [CLIPper](https://github.com/YeoLab/clipper/wiki/CLIPper-Home) on input.bam to call peaks in the SMInput file. specify the output .bed files of CLIPper as input.bed. 
 
