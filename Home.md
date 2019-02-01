@@ -65,7 +65,7 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
      TMPDIR=/usr/local/BEAPR/data/tmp
      OUTDIR=/home/giovas/eCLIP_download/HepG2/RBFOX2_test/out
 
-    5.5 Specify the filename of the genotype file
+    5.5 Specify the filename of the genotype file.
      VCFNAME=/usr/local/BEAPR/data/K562.vcf
     
     5.6 Specify the directory of the SNPs annotation.
