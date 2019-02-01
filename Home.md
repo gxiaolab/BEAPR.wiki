@@ -37,7 +37,7 @@ After the three steps, you should have the following six data files in your data
 ```
 r1.bam r1.bed r2.bam r2.bed input.bam input.bed
 ```
-4. BEAPR requires a genotype file in the VCF file format. (e.g., K562.vcf)
+4. BEAPR requires a genotype file in the VCF file format. (e.g., K562.vcf) [here](https://www.dropbox.com/sh/qtyl7t273t0b9o2/AAD610DPhVLXxsQI7vKrbynja?dl=0)
 
 ## Preparation for the parameter file CMD.txt to run BEAPR 
 
