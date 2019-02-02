@@ -82,7 +82,7 @@ cd /usr/local/BEAPR/bin/
 ./bias CMD.txt
 ```
 ([Samtools 1.2](http://samtools.sourceforge.net/) is required to run _bias_.) 
-_bias_ used an empirical Gaussian distribution to model the normalized read counts. If the difference of the two mean values was significantly greater than the expected variance of the normalized read counts, the null hypothesis was rejected. Those SNVs where the null hypothesis was rejected were considered as the candidates of ASB SNVs. If _bias_ is successfully executed, you should have the following files in your data directory /usr/local/BEAPR/data/.
+_bias_ used an empirical Gaussian distribution to model the normalized read counts. If the difference of the two mean values was significantly greater than the expected variance of the normalized read counts, the null hypothesis was rejected. Those SNVs where the null hypothesis was rejected were considered as the candidates of ASB SNVs. If _bias_ is successfully executed, you should have the following files in your output directory (e.g., /usr/local/BEAPR/out/).
 ```
 asb_candidates.txt
 ```
