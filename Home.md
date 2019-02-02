@@ -63,7 +63,7 @@ r1.bam r1.bed r2.bam r2.bed input.bam input.bed
     5.4 Provide the output directory and an temporary directory for data processing
 
      TMPDIR=/usr/local/BEAPR/data/tmp
-     OUTDIR=/home/giovas/eCLIP_download/HepG2/RBFOX2_test/out
+     OUTDIR=/usr/local/BEAPR/data/out
 
     5.5 Specify the filename of the genotype file.
      VCFNAME=/usr/local/BEAPR/data/K562.vcf
