@@ -86,7 +86,6 @@ _bias_ used an empirical Gaussian distribution to model the normalized read coun
 ```
 asb_candidates.txt
 ```
-If you run into problems please have look at this page: Basic introduction to report messages in BEAPR.
 
 ## Post-proccessing
 
