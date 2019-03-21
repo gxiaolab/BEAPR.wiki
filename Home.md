@@ -106,5 +106,7 @@ To simulate allele-specific read counts that mimic those in actual eCLIP data se
 To run our script to generate simulated allelic read counts, 
 ```
 cd /usr/local/BEAPR/Simulation/
-sh run.sh
+sh run_beapr.sh
 ```
+An output file mean.out of 5000 simulated SNVs will be created in data/.
+The last two columns are the sum of read counts for major alleles (M_sum) and minor alleles (m_sum).
