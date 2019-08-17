@@ -98,6 +98,7 @@ cd /usr/local/BEAPR/bin/
 
 ```
 , where post_cmd.txt is an input command file which consists of the following lines.
+```
 ASARP= (the output of ASARP file)
 PREDFILE= asb_candidates.txt (the output of bias)
 TABFILE= hg19_regions.tab (a file to define the genomic region of genes, could be found in bin/)
@@ -108,7 +109,7 @@ TMPDIR= (a temporary dir for post processing)
 FDR=0.1 (FDR cutoff)
 MINAF=0.6 (optional, minimal allelic frequency of the major alleles)
 HTZONE=K562_zone.txt (optional, any genomic regions you want to block out)
-
+```
 Then, the list of filtered ASB SNVs, out.txt, are available in the output directory you specified in this parameter file .
 
 # Simulating allelic read counts
