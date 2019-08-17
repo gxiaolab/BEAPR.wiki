@@ -97,7 +97,7 @@ cd /usr/local/BEAPR/bin/
 ./postproc /usr/local/BEAPR/data/post_cmd.txt
 
 ```
-, where post_cmd.txt is an input command file which consists of the following lines.
+, where post_cmd.txt is an input command file which consists of the following lines. (an example of the command file is in bin/)
 ```
 ASARP= (the output of ASARP file)
 PREDFILE= asb_candidates.txt (the output of bias)
