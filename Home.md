@@ -94,10 +94,22 @@ The set of the candidates was subject to several filters that increased the accu
 To conduct the post processing in BEAPR, run
 ```
 cd /usr/local/BEAPR/bin/
-./postproc /usr/local/BEAPR/data/asb_candidates.txt
+./postproc /usr/local/BEAPR/data/post_cmd.txt
 
 ```
-Then, the list of ASB SNVs, out.txt, are available in the output directory you specified in the parameter file CMD.txt.
+, where post_cmd.txt is an input command file which consists of the following lines.
+ASARP= (the output of ASARP file)
+PREDFILE= asb_candidates.txt (the output of bias)
+TABFILE= hg19_regions.tab (a file to define the genomic region of genes, could be found in bin/)
+OUTFILE= out.txt (the name of your output file)
+REPEATMASK= hg19_repeatmsk (the repeatmask file from UCSC Genome Browser)
+FASTADIR=/home/yyang/data/fasta/hg19 (a directory to keep each chr*.fa and hg19.fa (all chromosomes) )
+TMPDIR= (a temporary dir for post processing)
+FDR=0.1 (FDR cutoff)
+MINAF=0.6 (optional, minimal allelic frequency of the major alleles)
+HTZONE=K562_zone.txt (optional, any genomic regions you want to block out)
+
+Then, the list of filtered ASB SNVs, out.txt, are available in the output directory you specified in this parameter file .
 
 # Simulating allelic read counts
 
